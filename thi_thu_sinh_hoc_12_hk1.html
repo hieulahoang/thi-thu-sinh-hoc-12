@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đề thi thử Sinh học 12 - THPT Lê Trọng Tấn</title>
+<style>
+:root{--blue:#315b43;--pale:#edf4e9;--ink:#26372c;--muted:#718174;--line:#dce6d9;--cream:#f6f5ec;--leaf:#477653;--moss:#9bad75}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,"Segoe UI",Tahoma,sans-serif;font-size:16px;line-height:1.65;background-image:radial-gradient(#dce7d7 0.7px,transparent .7px);background-size:18px 18px}
+header{background:linear-gradient(125deg,#294b38,#52795b);color:#fff;padding:34px 16px 30px;position:relative;overflow:hidden;border-bottom:5px solid #b8c99c}
+header:after{content:"🌿  🧬  🍃";position:absolute;right:5%;bottom:5px;font-size:34px;opacity:.23;letter-spacing:12px;transform:rotate(-8deg)}
+header .wrap{position:relative;z-index:1}
+.wrap{max-width:920px;margin:auto;padding:0 16px}
+h1{font-family:Arial,"Segoe UI",Tahoma,sans-serif;font-size:clamp(23px,4vw,32px);letter-spacing:.3px;margin:0 0 8px}
+header p{margin:4px 0;color:#e5efdf}
+main{padding:22px 0 50px}
+.info,.section,.question,.result,.leaderboard-card{background:#fffef9;border:1px solid var(--line);border-radius:16px;padding:19px;margin:0 0 16px;box-shadow:0 5px 18px #314b3510}
+.info{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.info>div:first-child{min-width:230px;flex:1}
+.pill{display:inline-block;background:var(--pale);color:#315b43;padding:7px 12px;border-radius:30px;font-weight:700;font-size:13px;border:1px solid #dce8d6}
+h2{font-family:Arial,"Segoe UI",Tahoma,sans-serif;font-size:20px;margin:0 0 8px;color:#315b43}
+.section>h2:before{content:"✿ ";color:#91a978}
+.hint{color:var(--muted);font-size:14px;margin:0 0 12px}
+.qtitle{font-weight:700;margin-bottom:10px;color:#2e4233}
+.question{padding:17px 19px;border-left:4px solid #a9bd91}
+.opt{display:block;padding:8px 10px;margin:5px 0;border-radius:9px;cursor:pointer;transition:background .15s}
+.opt:hover{background:#f0f5eb}
+.opt input,.tfrow input{accent-color:#477653}
+.statement{padding:12px 0;border-top:1px dashed #dce6d9}
+.statement:first-of-type{border-top:0}
+.tfrow{display:flex;gap:22px;flex-wrap:wrap;margin-top:7px}
+.tfrow label{cursor:pointer;background:#f4f7ef;padding:5px 12px;border-radius:20px}
+input[type=text],input[type=number]{width:100%;padding:12px;border:1px solid #cbd9c8;border-radius:9px;font-size:16px;background:#fffefb;color:var(--ink)}
+input:focus{outline:2px solid #a9bd91;border-color:#6f936f}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+button{border:0;border-radius:10px;padding:13px 19px;font-weight:700;font-size:15px;cursor:pointer;transition:transform .15s,filter .15s}
+button:hover{filter:brightness(1.04);transform:translateY(-1px)}
+.primary{background:#315b43;color:white;box-shadow:0 4px 10px #315b4325}
+.secondary{background:#e8eee3;color:#315b43}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+#result{display:none}
+.score{font-size:32px;font-weight:800;color:#315b43;font-family:Arial,"Segoe UI",Tahoma,sans-serif}
+.review{padding:10px 0;border-top:1px solid var(--line)}
+#leaderboard table{width:100%;border-collapse:collapse;margin-top:10px}
+#leaderboard th,#leaderboard td{padding:10px;border-bottom:1px solid var(--line);text-align:left}
+#leaderboard th{background:#edf4e9;color:#315b43}
+#leaderboard tr:first-child td:first-child{font-weight:800;color:#a27a24}
+.leaderboard-card{border-top:5px solid #91a978}
+.leaderboard-card h2:before{content:"🏅 ";font-family:Arial}
+#leaderboard-top table{width:100%;border-collapse:collapse;margin-top:10px}
+#leaderboard-top th,#leaderboard-top td{padding:10px;border-bottom:1px solid var(--line);text-align:left}
+#leaderboard-top th{background:#edf4e9;color:#315b43}
+#leaderboard-top tr:nth-child(1) td:first-child{color:#a27a24;font-weight:800}
+#leaderboard-top .empty{color:var(--muted);font-size:14px;padding:8px 0}
+small{color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+.stickerline{font-size:22px;letter-spacing:8px;margin-top:12px}
+@media(max-width:600px){.info{display:block}.info>div{margin:7px 0}.question{padding:14px}.tfrow{gap:10px}}
+@media print{body{background:white}.actions,header{display:none}.question,.section{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>ĐỀ THI THỬ SINH HỌC 12</h1>
+<p>Dựa trên đề kiểm tra cuối học kì I của Trường THPT Lê Trọng Tấn</p>
+<p>45 phút · Không có phần tự luận · Làm bài và xem điểm ngay</p>
+<div class="stickerline" aria-hidden="true">🌱　🧬　🧫　🍀</div>
+</div></header>
+<main class="wrap">
+<section class="leaderboard-card">
+<h2>BẢNG XẾP HẠNG</h2>
+<p class="hint">Tên và điểm của những lượt thi đã hoàn thành trên trình duyệt này.</p>
+<div id="leaderboard-top"></div>
+</section>
+<div class="info">
+<div><b>Tên hiển thị</b><br><input id="student" type="text" placeholder="Bắt buộc nhập họ và tên để nộp bài" maxlength="60"></div>
+<div><span class="pill">Phần I: 18 câu × 0,25 điểm = 4,5 điểm</span></div>
+<div><span class="pill">Phần II: 4 câu đúng/sai = 4 điểm</span></div>
+<div><span class="pill">Phần III: 3 câu trả lời ngắn = 1,5 điểm</span></div>
+</div>
+
+<section class="section"><h2>PHẦN I. TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN</h2>
+<p class="hint">Chọn một đáp án đúng nhất. Mỗi câu đúng được 0,25 điểm.</p>
+<div id="mcq"></div></section>
+
+<section class="section"><h2>PHẦN II. TRẮC NGHIỆM ĐÚNG – SAI</h2>
+<p class="hint">Với mỗi ý a, b, c, d, chọn Đúng hoặc Sai. Mỗi ý đúng được 0,5 điểm.</p>
+<div id="tf"></div></section>
+
+<section class="section"><h2>PHẦN III. TRẮC NGHIỆM TRẢ LỜI NGẮN</h2>
+<p class="hint">Nhập đáp án là số. Mỗi câu đúng được 0,5 điểm.</p>
+<div id="short"></div></section>
+
+<div class="actions">
+<button class="primary" id="submit">NỘP BÀI – XEM ĐIỂM</button>
+<button class="secondary" id="reset" type="button">Làm lại từ đầu</button>
+</div>
+<section class="result" id="result" aria-live="polite">
+<h2>KẾT QUẢ BÀI THI</h2><div class="score" id="score"></div>
+<p id="detail"></p><div id="review"></div>
+</section>
+</main>
+<footer>Đề được chọn lọc từ 4 trang đề bạn gửi. Hoàn thành tất cả câu hỏi và nhập họ tên trước khi nộp bài. 🌿</footer>
+<script>
+const mcqs = [
+["Trong kĩ thuật chuyển gene, các nhà khoa học thường chọn thể truyền có gene đánh dấu nhằm mục đích nào sau đây?",["Dễ dàng chuyển DNA tái tổ hợp vào tế bào nhận.","Nhận biết các tế bào đã nhận được DNA tái tổ hợp.","Tạo điều kiện cho enzyme nối (ligase) hoạt động tốt hơn.","Giúp enzyme cắt giới hạn nhận biết vị trí cần cắt trên thể truyền."],1],
+["Trong thí nghiệm thực hành lai giống, để nghiên cứu sự di truyền của một tính trạng ở một số loài cá cảnh. Công thức lai nào sau đây đã được bố trí sai?",["Cá mún mắt xanh × cá mún mắt đỏ.","Cá kiếm mắt đen × cá kiếm mắt đỏ.","Cá mún mắt đỏ × cá kiếm mắt đen.","Cá khổng tước có chấm màu × cá khổng tước không có chấm màu."],2],
+["Mức phản ứng của một kiểu gene được xác định bằng",["số allele có thể có trong kiểu gene đó.","số cá thể có cùng một kiểu gene đó.","số kiểu gene có thể biến đổi từ kiểu gene đó.","số kiểu hình có thể có của kiểu gene đó."],3],
+["Phép lai nào sau đây được gọi là phép lai phân tích? Biết rằng gene A trội hoàn toàn so với gene a.",["Aa × aa.","AA × AA.","Aa × Aa.","AA × Aa."],0],
+["Khi nghiên cứu về tính trạng khối lượng hạt của bốn giống lúa (đơn vị tính bằng g/1000 hạt), thu được: giống 1 tối đa 305, tối thiểu 250; giống 2 tối đa 315, tối thiểu 225; giống 3 tối đa 335, tối thiểu 240; giống 4 tối đa 320, tối thiểu 270. Tính trạng khối lượng hạt của giống nào có mức phản ứng rộng nhất?",["Giống số 2.","Giống số 4.","Giống số 3.","Giống số 1."],2],
+["Theo lí thuyết, cơ thể có kiểu gene nào sau đây tạo ra giao tử Ab với tỉ lệ 25%?",["AaBB.","AaBb.","Aabb.","AABb."],1],
+["Khi nói về đặc điểm của các gene ngoài nhân ở sinh vật nhân thực. Theo lí thuyết, phát biểu nào sau đây đúng?",["Luôn tồn tại thành từng cặp allele.","Không bị đột biến dưới tác động của các tác nhân gây đột biến.","Không được phân phối đều cho các tế bào con.","Chỉ mã hóa cho các protein tham gia cấu trúc NST."],2],
+["Đặc điểm có ở DNA ngoài nhân mà không có ở DNA trong nhân là",["có cấu trúc dạng vòng.","có số lượng lớn trong tế bào.","được chứa trong NST.","không bị đột biến."],0],
+["Đối tượng nghiên cứu di truyền ngoài nhân của Correns là",["cây hoa phấn (Mirabilis jalapa).","chuột bạch (Mus musculus).","đậu Hà Lan (Pisum sativum).","ruồi giấm (Drosophila melanogaster)."],0],
+["Bệnh nào sau đây không liên quan đến gene trên nhiễm sắc thể giới tính?",["Bệnh teo cơ Duchenne.","Bệnh máu khó đông.","Mù màu đỏ – xanh lục.","Hội chứng cằm lõm."],3],
+["Khi đề xuất giả thuyết mỗi tính trạng do một cặp nhân tố di truyền quy định, các nhân tố di truyền trong tế bào không hòa trộn với nhau và phân li đồng đều về các giao tử. Mendel kiểm tra giả thuyết của mình bằng cách nào sau đây?",["Cho F1 lai phân tích.","Cho F1 giao phấn với nhau.","Cho F1 tự thụ phấn.","Cho F2 tự thụ phấn."],2],
+["Khi nói về các sự di truyền của các gene ngoài nhân, phát biểu nào sau đây đúng?",["Sự di truyền của các tính trạng chịu sự chi phối của quy luật Mendel.","Vai trò của cơ thể mang NST giới tính XX đóng vai trò quyết định.","Vai trò của bố mẹ là như nhau.","Vai trò chủ yếu thuộc về cơ thể cái."],3],
+["Một gene đột biến trong ti thể bị đột biến điểm gây nên chứng động kinh ở người. Theo lí thuyết, phát biểu nào sau đây đúng?",["Nếu mẹ bình thường, bố bị bệnh thì tất cả con gái của họ đều bị bệnh.","Nếu mẹ bị bệnh, bố bình thường thì tất cả con của họ đều bị bệnh.","Nếu mẹ bình thường, bố bị bệnh thì tất cả các con trai của họ đều bị bệnh.","Bệnh này chỉ gặp ở người giới mà không gặp ở nam giới."],1],
+["Sự mềm dẻo kiểu hình có ý nghĩa gì đối với bản thân sinh vật?",["Giúp sinh vật thích nghi với những điều kiện môi trường khác nhau.","Giúp sinh vật có tuổi thọ được kéo dài khi môi trường thay đổi.","Giúp sinh vật có sự mềm dẻo về kiểu gene để thích ứng.","Giúp quần thể sinh vật đa dạng về kiểu gene và kiểu hình."],0],
+["Cho biết các bước của một quy trình như sau: (1) Trồng những cây trong những điều kiện môi trường khác nhau; (2) Theo dõi, ghi nhận sự biểu hiện của tính trạng ở những cây trồng này; (3) Tạo ra các cây có cùng một kiểu gene; (4) Xác định số kiểu hình tương ứng với những điều kiện môi trường cụ thể. Để xác định mức phản ứng của một kiểu gene quy định một tính trạng nào đó ở cây trồng, người ta phải thực hiện theo trình tự các bước là",["(3) → (2) → (1) → (4).","(1) → (3) → (2) → (4).","(1) → (2) → (3) → (4).","(3) → (1) → (2) → (4)."],3],
+["Hệ gene của sinh vật nhân thực bao gồm",["tập hợp phân tử DNA vòng trên NST trong nhân tế bào và trong bào quan ti thể, lục lạp.","tập hợp phân tử DNA trên NST trong nhân tế bào và plasmid.","tập hợp phân tử DNA trên NST trong nhân tế bào và trong bào quan ti thể, lục lạp.","tập hợp các phân tử DNA vòng trong vùng nhân và plasmid."],2],
+["Nhận định nào sau đây là sai về di truyền giới tính?",["Di truyền giới tính là kiểu di truyền các NST giới tính quy định đặc điểm giới tính của một sinh vật.","Ở ong, kiến, giới tính được xác định bằng mức độ bội thể của cơ thể; trứng không qua thụ tinh phát triển thành cá thể cái.","Giới tính được xác định bằng NST giới tính: ở người kiểu XX – XY, chim là ZZ – ZW, châu chấu là XX – XO.","Ở rùa, cá sấu, giới tính được xác định bởi điều kiện môi trường trong quá trình phát triển phôi."],1],
+["Mỗi gene quy định một tính trạng, các allele trội là trội hoàn toàn và các gene liên kết hoàn toàn với nhau. Phép lai nào sau đây có tỉ lệ phân li kiểu hình là 3:1?",["AB/ab × Ab/ab.","Ab/ab × aB/ab.","Ab/aB × Ab/aB.","AB/ab × AB/ab."],3]
+];
+const tfqs = [
+{title:"Câu 1. Gene quy định nhóm máu ABO ở người có 3 allele. Iᴬ và Iᴮ quy định kháng nguyên A và B; Iᴼ không quy định kháng nguyên A và B. Xét các nhận định:",items:["Bố nhóm máu A, mẹ nhóm máu B sinh được con nhóm máu O, xác suất sinh con tiếp theo có nhóm máu giống bố là 25%.","Hai vợ chồng có nhóm máu AB có con nhóm máu B thì khả năng đứa con này không phải con ruột của họ là rất lớn."],key:[true,false]},
+{title:"Câu 2. Cũng xét quy luật di truyền nhóm máu ABO ở người. Các nhận định sau đúng hay sai?",items:["Bố nhóm máu A, mẹ nhóm máu B sinh được con nhóm máu O thì kiểu gene của bố mẹ phải dị hợp.","Bố có nhóm máu AB, mẹ nhóm máu O thì chỉ có thể sinh con có nhóm máu A hoặc O."],key:[true,false]},
+{title:"Câu 3. Bệnh teo cơ Duchenne là bệnh di truyền chủ yếu ảnh hưởng đến trẻ em, do đột biến gene trên nhiễm sắc thể X. Xét trường hợp gia đình bà Lan trong đề:",items:["Vợ chồng bà Lan có thể sinh ra con trai tiếp theo bị bệnh teo cơ Duchenne.","Vợ chồng bà Lan có kiểu gene XᴬXᵃ × XᴬY."],key:[true,true]},
+{title:"Câu 4. Tiếp tục xét bệnh teo cơ Duchenne trong tình huống gia đình bà Lan:",items:["Bệnh teo cơ Duchenne do biến đổi gene lặn trên nhiễm sắc thể X gây ra.","Đơn khởi kiện của gia đình bà Lan có thể bị tòa án phản đối."],key:[true,true]}
+];
+const shorts=[
+["Các cây hoa cẩm tú cầu mặc dù có cùng một kiểu gene nhưng màu hoa biểu hiện khác nhau tùy thuộc vào pH đất. Trong các nhận định: (1) đây là sự mềm dẻo kiểu hình; (2) sự khác nhau do tác động cộng gộp; (3) tập hợp các mức sai khác nhau của cùng kiểu gene trong các môi trường khác nhau là mức phản ứng; (4) pH đất làm biến đổi kiểu gene. Có bao nhiêu phát biểu đúng?",2],
+["Trong các kết luận về di truyền gene ngoài nhân: (1) gene ở tế bào chất chủ yếu được mẹ truyền qua tế bào chất trứng; (2) Correns phát hiện di truyền qua tế bào chất năm 1909; (3) lá đốm xanh và trắng ở cây vạn niên thanh liên quan đến gene trong lục lạp; (4) bệnh động kinh ở người là di truyền gene ngoài nhân; (5) gene tế bào chất có vai trò chính trong di truyền; (6) mẹ truyền tính trạng cho con trai. Có bao nhiêu kết luận đúng?",4],
+["Ở ruồi giấm, gene quy định màu mắt có hai allele D và d nằm trên NST X không có allele tương ứng trên Y. D quy định mắt đỏ trội hoàn toàn so với d quy định mắt trắng. Theo lí thuyết, có tối đa bao nhiêu kiểu gene quy định mắt đỏ trong quần thể ruồi bình thường?",3]
+];
+
+function render(){
+ const m=document.getElementById('mcq');
+ mcqs.forEach((q,i)=>{let d=document.createElement('div');d.className='question';d.innerHTML=`<div class="qtitle">Câu ${i+1}. ${q[0]}</div>`+q[1].map((o,j)=>`<label class="opt"><input type="radio" name="m${i}" value="${j}">${"ABCD"[j]}. ${o}</label>`).join('');m.appendChild(d)});
+ const t=document.getElementById('tf');
+ tfqs.forEach((q,i)=>{let d=document.createElement('div');d.className='question';d.innerHTML=`<div class="qtitle">${q.title}</div>`+q.items.map((s,j)=>`<div class="statement"><b>${"abcd"[j]})</b> ${s}<div class="tfrow"><label><input type="radio" name="t${i}_${j}" value="true"> Đúng</label><label><input type="radio" name="t${i}_${j}" value="false"> Sai</label></div></div>`).join('');t.appendChild(d)});
+ const sh=document.getElementById('short');
+ shorts.forEach((q,i)=>{let d=document.createElement('div');d.className='question';d.innerHTML=`<div class="qtitle">Câu ${i+1}. ${q[0]}</div><input type="number" step="1" id="s${i}" placeholder="Nhập đáp án bằng số">`;sh.appendChild(d)});
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function checked(name){let e=document.querySelector(`input[name="${name}"]:checked`);return e?e.value:null}
+
+// Dán URL Web App Google Apps Script sau khi triển khai vào dòng bên dưới.
+const LEADERBOARD_API = "DAN_URL_WEB_APP_GOOGLE_APPS_SCRIPT_VAO_DAY";
+
+function apiRequest(params){
+ return new Promise((resolve,reject)=>{
+  if(LEADERBOARD_API.startsWith("DAN_URL")){reject(new Error("Chưa cấu hình URL bảng xếp hạng."));return}
+  const callback="bioLeaderboardCallback";
+  const script=document.createElement("script");
+  const timer=setTimeout(()=>{cleanup();reject(new Error("Máy chủ phản hồi quá lâu."))},12000);
+  function cleanup(){clearTimeout(timer);delete window[callback];script.remove()}
+  window[callback]=(data)=>{cleanup();resolve(data)};
+  const query=new URLSearchParams({...params,callback,ts:Date.now()});
+  script.onerror=()=>{cleanup();reject(new Error("Không kết nối được máy chủ bảng xếp hạng."))};
+  script.src=LEADERBOARD_API+"?"+query.toString();
+  document.body.appendChild(script);
+ });
+}
+async function renderLeaderboard(){
+ const host=document.getElementById('leaderboard-top');
+ if(LEADERBOARD_API.startsWith("DAN_URL")){
+  host.innerHTML='<div class="empty">Bảng xếp hạng chung đang chờ kết nối Google Sheets. Chủ trang cần dán URL Web App vào mã HTML.</div>';
+  return;
+ }
+ host.innerHTML='<div class="empty">Đang tải bảng xếp hạng toàn hệ thống…</div>';
+ try{
+  const data=await apiRequest({action:"list"});
+  if(!data.ok)throw new Error(data.message||"Không tải được bảng xếp hạng.");
+  const board=Array.isArray(data.rows)?data.rows:[];
+  if(!board.length){host.innerHTML='<div class="empty">Chưa có lượt thi nào. Hãy là người đầu tiên ghi tên lên bảng! 🌿</div>';return}
+  host.innerHTML='<table><thead><tr><th>Hạng</th><th>Tên hiển thị</th><th>Điểm</th></tr></thead><tbody>'+
+   board.map((r,i)=>`<tr><td>${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</td><td>${escapeHTML(r.name)}</td><td><b>${Number(r.score).toFixed(2)}</b></td></tr>`).join('')+
+   '</tbody></table><p><small>Bảng xếp hạng chung – dữ liệu được lưu trên Google Sheets.</small></p>';
+ }catch(err){host.innerHTML='<div class="empty">Chưa tải được bảng xếp hạng chung. '+escapeHTML(err.message)+'</div>'}
+}
+renderLeaderboard();
+
+document.getElementById('submit').onclick=async()=>{
+ const student=document.getElementById('student').value.trim();
+ if(!student){alert('Bạn cần nhập tên hiển thị trước khi nộp bài. Nên dùng biệt danh, không cần nhập họ tên đầy đủ.');document.getElementById('student').focus();return}
+ if(student.length>40){alert('Tên hiển thị tối đa 40 ký tự.');return}
+ let missing=[];
+ mcqs.forEach((q,i)=>{if(checked('m'+i)===null)missing.push(`Phần I – câu ${i+1}`)});
+ tfqs.forEach((q,i)=>q.items.forEach((_,j)=>{if(checked(`t${i}_${j}`)===null)missing.push(`Phần II – câu ${i+1}, ý ${"ab"[j]}`)}));
+ shorts.forEach((q,i)=>{if(document.getElementById('s'+i).value.trim()==='')missing.push(`Phần III – câu ${i+1}`)});
+ if(missing.length){alert(`Bạn còn ${missing.length} ý/câu chưa làm. Hãy hoàn thành toàn bộ đề trước khi nộp.\n\n${missing.slice(0,12).join('\n')}${missing.length>12?'\n...':''}`);return}
+ let mc=0,tf=0,sc=0,review=[];
+ mcqs.forEach((q,i)=>{let v=checked('m'+i),ok=v!==null&&Number(v)===q[2];if(ok)mc+=.25;review.push(`Phần I – Câu ${i+1}: ${ok?'Đúng':'Sai hoặc chưa trả lời'} · Đáp án ${"ABCD"[q[2]]}`)});
+ tfqs.forEach((q,i)=>q.items.forEach((_,j)=>{let v=checked(`t${i}_${j}`),ok=v!==null&&(v==='true')===q.key[j];if(ok)tf+=.5;review.push(`Phần II – Câu ${i+1}${"abcd"[j]}: ${ok?'Đúng':'Sai hoặc chưa trả lời'} · Đáp án ${q.key[j]?'Đúng':'Sai'}`)}));
+ shorts.forEach((q,i)=>{let v=document.getElementById('s'+i).value,ok=v!==''&&Number(v)===q[1];if(ok)sc+=.5;review.push(`Phần III – Câu ${i+1}: ${ok?'Đúng':'Sai hoặc chưa trả lời'} · Đáp án ${q[1]}`)});
+ const raw=mc+tf+sc,total=10,final=raw;
+ const submitButton=document.getElementById('submit');
+ submitButton.disabled=true;
+ submitButton.textContent='Đang lưu kết quả…';
+ document.getElementById('score').textContent=`${final.toFixed(2)} / 10 điểm`;
+ document.getElementById('detail').textContent=`Điểm theo từng phần: Phần I ${mc.toFixed(2)}/4,50 · Phần II ${tf.toFixed(2)}/4,00 · Phần III ${sc.toFixed(2)}/1,50. Tổng điểm ${raw.toFixed(2)}/10,00.`;
+ document.getElementById('review').innerHTML=review.map(x=>`<div class="review">${x}</div>`).join('');
+ document.getElementById('result').style.display='block';
+ try{
+  const data=await apiRequest({action:"submit",name:student,score:final.toFixed(2)});
+  if(!data.ok)throw new Error(data.message||"Máy chủ từ chối lưu kết quả.");
+  document.getElementById('detail').textContent+=` Kết quả đã được lưu vào bảng xếp hạng chung.`;
+  await renderLeaderboard();
+ }catch(err){
+  document.getElementById('detail').textContent+=` Chú ý: chưa lưu được lên bảng xếp hạng chung (${err.message}).`;
+  submitButton.disabled=false;
+  submitButton.textContent='Nộp bài và xem điểm';
+ }
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+ if(submitButton.disabled){submitButton.textContent='Đã nộp bài';}
+};
+document.getElementById('reset').onclick=()=>{if(confirm('Xóa toàn bộ câu trả lời và làm lại?'))location.reload()};
+render();
+</script>
+</body></html>
